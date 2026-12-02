@@ -110,23 +110,31 @@ function RemoveDiscount() {
 
 export function LineForm({ id, quantity }: { id: string; quantity: number }) {
   const [message, action] = useCartMutation();
+  const [removeMessage, remove] = useCartMutation();
   return (
-    <form action={action} className="flex flex-wrap items-end gap-2">
-      <input type="hidden" name="id" value={id} />
-      <label className="block">
-        Cantidad
-        <input required className={`${input} block w-24`} type="number" min={1} max={99} name="quantity" defaultValue={quantity} />
-      </label>
-      <LineButtons />
-      {message && <p role="alert" className="w-full">{message}</p>}
-    </form>
+    <div>
+      <div className="flex flex-wrap items-end gap-2">
+        <form action={action} className="flex flex-wrap items-end gap-2">
+          <input type="hidden" name="id" value={id} />
+          <input type="hidden" name="operation" value="update" />
+          <label className="block">
+            Cantidad
+            <input required className={`${input} block w-24`} type="number" min={1} max={99} name="quantity" defaultValue={quantity} />
+          </label>
+          <LineButton>Actualizar</LineButton>
+        </form>
+        <form action={remove}>
+          <input type="hidden" name="id" value={id} />
+          <input type="hidden" name="operation" value="remove" />
+          <LineButton>Eliminar</LineButton>
+        </form>
+      </div>
+      {(message || removeMessage) && <p role="alert">{message || removeMessage}</p>}
+    </div>
   );
 }
 
-function LineButtons() {
+function LineButton({ children }: { children: string }) {
   const { pending } = useFormStatus();
-  return <>
-    <button className="theme-outline-button" disabled={pending} name="operation" value="update">{pending ? "Procesando…" : "Actualizar"}</button>
-    <button className="theme-outline-button" disabled={pending} name="operation" value="remove" formNoValidate>Eliminar</button>
-  </>;
+  return <button className="theme-outline-button" disabled={pending}>{pending ? "Procesando…" : children}</button>;
 }
