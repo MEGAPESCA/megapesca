@@ -25,7 +25,7 @@ const HOME_SLIDES: HomeSlide[] = [
     src: "/megatienda/YARA PROMO-01.png",
     title: "Tienda deportiva",
     eyebrow: "Megatienda Megapesca",
-    href: "/shop",
+    href: "/store",
     ctaLabel: "Ir a la tienda",
     fit: "contain",
     position: "center center",

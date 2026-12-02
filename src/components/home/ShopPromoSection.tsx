@@ -14,19 +14,19 @@ const BRAND_LOGOS = [
 const FEATURED_PRODUCTS = [
   {
     name: "MAG DOD YARA",
-    href: "https://store.megapesca.co/products/mag-dod-yara?variant=52584241398035",
+    href: "/store/products/mag-dod-yara?variant=52584241398035",
     imageSrc: "/megatienda/MAD DOG YARA.png",
     accent: "NUEVO",
   },
   {
     name: "Linea Tournament Yara",
-    href: "https://store.megapesca.co/products/linea-tournament-yara?variant=52927157895443",
+    href: "/store/products/linea-tournament-yara?variant=52927157895443",
     imageSrc: "/megatienda/TOURNAMENT 4.png",
     accent: "YARA",
   },
   {
     name: "Encrenca",
-    href: "https://store.megapesca.co/products/encrenca?variant=52551470579987",
+    href: "/store/products/encrenca?variant=52551470579987",
     imageSrc: "/megatienda/ENCRENCA DORSO.png",
     accent: "DESTACADO",
   },
@@ -110,7 +110,6 @@ export default function ShopPromoSection() {
                   <Link
                     key={product.name}
                     href={product.href}
-                    target="_blank"
                     rel="noreferrer"
                     className="theme-panel-soft group min-w-[82%] snap-center overflow-hidden p-3 text-left"
                   >
@@ -147,7 +146,6 @@ export default function ShopPromoSection() {
                 <Link
                   key={product.name}
                   href={product.href}
-                  target="_blank"
                   rel="noreferrer"
                   className="theme-panel-soft group overflow-hidden p-4 text-left"
                 >
@@ -178,7 +176,7 @@ export default function ShopPromoSection() {
               ))}
             </div>
 
-            <Link href="/shop" className="theme-gold-button mt-8">
+            <Link href="/store" className="theme-gold-button mt-8">
               Explorar la tienda
             </Link>
           </article>

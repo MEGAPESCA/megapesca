@@ -2,5 +2,5 @@
 import { redirect } from "next/navigation";
 
 export default function ShopRedirect() {
-  redirect("https://store.megapesca.co"); // cambia al dominio real de tu tienda
+  redirect("/store");
 }

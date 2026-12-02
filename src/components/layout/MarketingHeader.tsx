@@ -6,10 +6,11 @@ import Image from "next/image";
 import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 
 import ThemeToggle from "@/components/ThemeToggle";
+import { useStoreCart } from "@/app/(marketing)/store/cart-state";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "Tienda" },
+  { href: "/store", label: "Tienda" },
   { href: "/trips", label: "Viajes" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contactenos" },
@@ -21,9 +22,12 @@ type MarketingHeaderProps = {
 
 export default function MarketingHeader({ currentPath }: MarketingHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { cart, pending, failed } = useStoreCart();
+  const cartCount = pending || failed ? null : cart?.totalQuantity ?? 0;
+  const links = NAV_LINKS;
 
   return (
-    <header className="sticky top-0 z-50 w-screen border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -40,8 +44,8 @@ export default function MarketingHeader({ currentPath }: MarketingHeaderProps) {
           />
         </Link>
 
-        <nav className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex">
-          {NAV_LINKS.map((item) => {
+        <nav className="hidden items-center gap-2 text-sm text-muted-foreground lg:flex">
+          {links.map((item) => {
             const isActive = item.href === currentPath;
 
             return (
@@ -61,12 +65,13 @@ export default function MarketingHeader({ currentPath }: MarketingHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link href="/store/cart" className="theme-outline-button whitespace-nowrap">Carrito{cartCount === null ? "" : ` (${cartCount})`}</Link>
           <ThemeToggle className="hidden md:inline-flex" />
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="rounded-full border border-border/80 bg-background/70 p-2 transition hover:bg-secondary sm:hidden"
+            className="rounded-full border border-border/80 bg-background/70 p-2 transition hover:bg-secondary lg:hidden"
             aria-label={mobileMenuOpen ? "Cerrar menu" : "Abrir menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -94,13 +99,13 @@ export default function MarketingHeader({ currentPath }: MarketingHeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-border/70 bg-background/95 sm:hidden">
+        <div className="border-t border-border/70 bg-background/95 lg:hidden">
           <div className="px-4 pt-3">
             <ThemeToggle className="w-full justify-center" />
           </div>
 
           <nav className="flex flex-col gap-2 px-4 py-3 text-sm text-muted-foreground">
-            {NAV_LINKS.map((item) => {
+            {links.map((item) => {
               const isActive = item.href === currentPath;
 
               return (

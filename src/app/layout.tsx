@@ -3,6 +3,7 @@ import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { CartProvider } from "./(marketing)/store/cart-state";
 
 export const metadata: Metadata = {
   title: "Megapesca",
@@ -27,11 +28,12 @@ export default function RootLayout({
       <body className="theme-page antialiased min-h-screen flex flex-col">
         <ClerkProvider publishableKey={clerkPublishableKey}>
           <ThemeProvider>
-            <main className="flex-grow">
-              {children}
-            </main>
-
-            <Footer />
+            <CartProvider>
+              <main className="flex-grow">
+                {children}
+              </main>
+              <Footer />
+            </CartProvider>
           </ThemeProvider>
         </ClerkProvider>
       </body>
