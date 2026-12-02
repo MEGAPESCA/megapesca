@@ -14,6 +14,7 @@ export default async function Store({ searchParams }: { searchParams: Promise<{ 
           <h1 id="store-title" className="commerce-title">El agua <br />marca el rumbo.</h1>
           <p>Equipo para la pesca deportiva, desde el primer lance hasta la próxima expedición.</p>
           <Link className="commerce-cta" href="#collections">Explorar colecciones <ArrowDown size={17} aria-hidden /></Link>
+          <Link className="commerce-hero-link" href="/store/collections/pesca">Ver señuelos <ArrowUpRight size={17} aria-hidden /></Link>
         </div>
       </section>
       <section id="collections" className="commerce-inner commerce-section" aria-labelledby="collection-title">

@@ -44,11 +44,13 @@ export function ProductForm({ title, description, images, variants, initialVaria
   const [zoom, setZoom] = useState(false);
   return (
     <div className="commerce-detail">
-      <div className="min-w-0">
+      <div className={images.length > 1 ? "commerce-gallery commerce-gallery-with-thumbnails" : "commerce-gallery"}>
+        <div className="commerce-gallery-stage">
         {activePhoto ? <button type="button" className="commerce-gallery-open" onClick={() => { setZoom(true); dialog.current?.showModal(); }}>
           <ProductImage title={title} photo={activePhoto} large />
           <span className="mt-2 inline-flex items-center gap-2 text-sm"><Maximize2 size={15} aria-hidden /> Ampliar fotografía</span>
         </button> : <ProductImage title={title} photo={null} large />}
+        </div>
         <dialog ref={dialog} className="commerce-zoom" aria-label="Fotografía ampliada" onClose={() => setZoom(false)}>
           <form method="dialog" className="mb-2 flex justify-end"><button className="theme-outline-button">Cerrar</button></form>
           {zoom && <ProductImage title={title} photo={activePhoto} large />}
@@ -56,27 +58,27 @@ export function ProductForm({ title, description, images, variants, initialVaria
         {images.length > 1 && <div className="commerce-thumbnails">
           {images.map((image, index) => <button type="button" aria-label={`Foto ${index + 1}`}
             aria-pressed={activePhoto?.url === image.url} key={image.url}
-            onClick={() => setPhoto(image)}><ProductImage title={`Foto ${index + 1}`} photo={image} /></button>)}
+            onClick={() => setPhoto(image)}><ProductImage title={`Foto ${index + 1}`} photo={image} thumbnail /></button>)}
         </div>}
       </div>
-      <div className="min-w-0 space-y-6">
+      <div className="commerce-buy">
         <h1 className="commerce-heading commerce-detail-title">{title}</h1>
-        {variant && <p className="commerce-price text-2xl" aria-live="polite">{money(variant.price)}</p>}
-        <form action={action} className="space-y-3">
+        {variant && <p className="commerce-price commerce-buy-price" aria-live="polite">{money(variant.price)}</p>}
+        <form action={action} className="commerce-buy-form">
           <input type="hidden" name="operation" value="add" />
           <label className="block">
             Variante
-            <select className={`${input} mt-1 block w-full`} name="id" value={id}
+            <select className={`${input} commerce-variant mt-2 block w-full`} name="id" value={id}
               onChange={event => { setId(event.target.value); setPhoto(null); }}>
               {variants.map(v => <option value={v.id} key={v.id}>{v.title === "Default Title" ? "Única" : v.title}{v.availableForSale ? "" : " · Agotada"}</option>)}
             </select>
           </label>
-          <p aria-live="polite">{variant?.availableForSale ? "Disponible" : "Agotado"}</p>
+          <p className="commerce-adjunct" aria-live="polite">{variant?.availableForSale ? "Disponible" : "Agotado"}</p>
           {variant && Number(variant.price.amount) === 0 && <p className="commerce-adjunct">Shopify registra esta variante con precio COP 0.</p>}
           <Submit disabled={!variant?.availableForSale}>Añadir al carrito</Submit>
           {message && <p role="alert">{message}</p>}
         </form>
-        {description && <details open className="border-t border-border pt-4">
+        {description && <details open className="commerce-buy-details">
           <summary className="cursor-pointer font-semibold">Descripción y detalles</summary>
           <p className="commerce-detail-description mt-3">{description}</p>
         </details>}

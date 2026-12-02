@@ -15,8 +15,10 @@ export default async function Product({ params, searchParams }: {
   ]);
   if (!data) notFound();
   return (
-    <section className="commerce-inner commerce-section">
-      <Link className="commerce-text-link mb-5 text-sm" href="/store">← Volver a la tienda</Link>
+    <section className="commerce-inner commerce-section commerce-product-page">
+      <nav className="commerce-crumb" aria-label="Ruta de la ficha">
+        <Link href="/store">Tienda</Link><span aria-hidden="true">/</span><span aria-current="page">{data.title}</span>
+      </nav>
       <ProductForm key={`${after ?? ""}:${initialVariant ?? ""}`} initialVariant={initialVariant} title={data.title} description={productDescription(data.descriptionHtml, data.description)} images={data.images.nodes}
         variants={data.variants.nodes} />
       <More path={`/store/products/${handle}`} cursor={data.variants.pageInfo.hasNextPage ? data.variants.pageInfo.endCursor : null} />

@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { money, type Card, type Photo } from "@/lib/store/types";
 
-export function ProductImage({ photo, title, large = false }: { photo: Photo | null; title: string; large?: boolean }) {
+export function ProductImage({ photo, title, large = false, thumbnail = false }: {
+  photo: Photo | null; title: string; large?: boolean; thumbnail?: boolean;
+}) {
   return (
     <div className="commerce-product-image">
       {photo && <Image fill src={photo.url} alt={photo.altText || title}
-        sizes={large ? "(max-width: 767px) 95vw, 54vw" : "(max-width: 700px) 48vw, (max-width: 1200px) 32vw, 24vw"} className="object-contain" />}
+        sizes={thumbnail ? "88px" : large ? "(max-width: 900px) 94vw, 57vw" : "(max-width: 700px) 48vw, (max-width: 1200px) 32vw, 29vw"} className="object-contain" />}
     </div>
   );
 }
