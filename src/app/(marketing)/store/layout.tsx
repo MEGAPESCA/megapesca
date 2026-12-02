@@ -4,7 +4,10 @@ import MarketingHeader from "@/components/layout/MarketingHeader";
 import { Search } from "lucide-react";
 import "./store.css";
 
-export const metadata: Metadata = { title: "Tienda | Megapesca", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Tienda | Megapesca",
+  ...(process.env.VERCEL_ENV === "production" ? {} : { robots: { index: false, follow: false } }),
+};
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
   return <div className="commerce">
