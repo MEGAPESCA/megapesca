@@ -462,7 +462,7 @@ const TRIPS_CATALOG: Record<TripSlug, TripCatalogItem> = {
     location: "Santa Fe Antioquia",
     reviews: 0,
     ratingValue: 0,
-    statusLabel: "Disponible",
+    statusLabel: "Prontamente",
     priceCop: 160_000,
     badge: "Pesca en lago deportivo",
     highlights: ["1 dia de pesca", "Viaje grupal", "Pesca en lago"],

@@ -53,7 +53,7 @@ export default function CommunityWelcomePopup() {
               <div className="pointer-events-none absolute inset-x-[28%] bottom-[6%] h-24 rounded-full bg-primary/12 blur-3xl" />
 
               <Image
-                src="/launch/homellanos1.jpeg"
+                src="/launch/homellanos1.jpg"
                 alt="Comunidad Megapesca"
                 fill
                 sizes="(min-width: 768px) 42vw, 100vw"
